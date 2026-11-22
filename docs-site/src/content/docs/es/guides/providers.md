@@ -7,6 +7,12 @@ Un **proveedor** es un punto final de LLM ascendente más cómo llegar a él: un
 
 La vista general del proveedor del panel separa los detalles de conexión, el uso de la cuenta y las notas editables. Las notas aparecen una vez, debajo de las secciones de conexión y autenticación. Los ajustes preestablecidos de patrocinador compatibles también muestran una breve introducción, una etiqueta de patrocinador y enlaces al sitio o consola del proveedor. Estos enlaces conservan los parámetros de referencia del preset. La información del patrocinador se muestra solo cuando el nombre del proveedor configurado, el adaptador y el punto final coinciden con el ajuste preestablecido; nunca cambia el enrutamiento, la selección de la cuenta o los valores predeterminados.
 
+<a id="reasoning-effort-rejection-diagnostics"></a>
+
+## Diagnósticos de rechazo del esfuerzo de razonamiento
+
+Los reintentos al mismo proveedor y modelo con un esfuerzo menor, y el aprendizaje de niveles no admitidos, usan un diagnóstico de error completo de hasta 1.024 unidades de código UTF-16, incluido cualquier texto envolvente. Un diagnóstico mayor no autoriza estos reintentos ni el aprendizaje a partir de su prefijo. El cuerpo original sigue disponible para el manejo habitual de errores, incluida la conmutación ordinaria de Combo; se mantienen los límites existentes de visualización de errores del cliente. Un error legítimo pero demasiado largo tampoco activa la reducción automática del esfuerzo ni actualiza los niveles aprendidos. Los diagnósticos breves como `cannot use parameter 'reasoning_effort'` siguen identificando el esfuerzo; un campo ajeno real sigue bloqueando el reintento y el aprendizaje.
+
 <a id="openai-account-modes"></a>
 
 ## Modos de cuenta OpenAI
@@ -559,6 +565,8 @@ Un resultado denegado por acceso no prueba por sí mismo un inicio de sesión ve
 ## Grandes imágenes en línea en proveedores de chat
 
 Las solicitudes de chat compatibles con la traducción OpenAI reducen las imágenes en línea cuando sus datos base64 combinados superan los 3,5 MiB. Las imágenes más antiguas pierden detalle primero. Este es un presupuesto de imagen de mejor esfuerzo, por lo que el texto grande, los esquemas o las imágenes que no se pueden procesar aún pueden exceder un límite de solicitud ascendente. Las URL de imágenes remotas no se descargan y las imágenes que no se pueden reducir permanecen adjuntas. El passthrough de Native Chat mantiene sus bytes de imagen originales.
+
+Tras ajustar las imágenes al límite de tamaño, las solicitudes a Venice amplían las imágenes pequeñas en línea hasta que su lado más corto mida 64 píxeles, siempre que se puedan leer sus dimensiones y el códec confirme que la imagen de origen tiene como máximo 16 millones de píxeles. Si se omite la ampliación o falla, la solicitud conserva la imagen del paso anterior, que puede haberse vuelto a codificar. Venice aún puede rechazar una imagen que no alcance su tamaño mínimo.
 
 
 ### Cambios del catálogo y cuotas

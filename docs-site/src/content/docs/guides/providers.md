@@ -16,6 +16,17 @@ account selection or defaults.
 While a provider login is in progress, its Accounts panel offers **Cancel** once sign-in
 instructions appear.
 
+## Reasoning-effort rejection diagnostics
+
+Automatic retries of the same provider and model at a lower effort, and learned unsupported
+efforts, use a complete upstream error diagnostic of at most 1,024 UTF-16 code units, including
+any wrapper text. Larger diagnostics cannot authorize this retry or learning from their prefix.
+The original error body remains available to normal handling, including ordinary Combo failover;
+existing client error-display limits still apply. A long but legitimate effort error therefore
+does not trigger automatic effort repair or update the learned effort ladder. Short diagnostics such as
+`cannot use parameter 'reasoning_effort'` still identify effort; an actual unrelated field
+continues to block this retry and learning.
+
 ## OpenAI account modes
 
 | Provider id | Use | Credential/account rule |
@@ -963,3 +974,5 @@ An access-denied result does not by itself prove an expired login or an ineligib
 ## Large inline images on Chat providers
 
 Translated OpenAI-compatible Chat requests shrink inline images when their combined base64 data exceeds 3.5 MiB. Older images lose detail first. This is a best-effort image budget, so large text, schemas, or images that cannot be processed may still exceed an upstream request limit. Remote image URLs are not downloaded, and images that cannot be shrunk remain attached. Native Chat passthrough keeps its original image bytes.
+
+After budget normalization, Venice requests enlarge small inline images to a minimum edge of 64 pixels when their dimensions can be read and the image codec confirms that the source is at most 16 million pixels. If enlargement is skipped or fails, the request keeps the image from the budget step, which may already have re-encoded it. Venice may still reject an image below its minimum.
