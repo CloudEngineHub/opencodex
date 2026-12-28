@@ -120,7 +120,7 @@ The defaults suit most installs. Raise them when a workflow that legitimately ru
 }
 ```
 
-The **Subagents** page of the dashboard shows the effective ceilings and edits them. `GET /api/workflow-budget/settings` returns the effective values with their defaults and allowed ranges; `PUT` with a partial object updates them, and JSON `null` restores the defaults. Dashboard/API changes apply to the next request without a restart and never reset what a task has already used; `POST /api/workflow-budget/clear` remains the way to forgive one task. A malformed file block is ignored with a warning and the built-in ceilings stay in force. Local `ocx config set/unset` edits require a restart to converge the running proxy. The 10-minute window, the reserved interactive slot and the 512 tracked tasks are not configurable.
+The **Subagents** page of the dashboard shows the effective ceilings and edits them. `GET /api/workflow-budget/settings` returns the effective values with their defaults and allowed ranges; `PUT` with a partial object updates them, and JSON `null` restores the defaults. Dashboard/API changes apply to the next request without a restart and never reset what a task has already used; `ocx budget clear --root <id>` (`POST /api/workflow-budget/clear`) forgives one task, and `ocx budget status` lists the tasks and their use. A malformed file block is ignored with a warning and the built-in ceilings stay in force. Local `ocx config set/unset` edits require a restart to converge the running proxy. The 10-minute window, the reserved interactive slot and the 512 tracked tasks are not configurable.
 
 An idle task keeps its tracking slot while it has unexpired sends or child history, even if it has only partly used a limit. The proxy reuses only slots with no active turn, no remaining count history and no exhausted token budget. If all 512 slots must be retained, a new task receives local HTTP 429 with `workflow_tracking_exhausted` instead of resetting another task's allowance. Slots become reusable as their count windows expire; durable token ceilings remain independent. Count history is process-local and is not made persistent by this retention rule.
 
@@ -596,6 +596,37 @@ if the variable is later removed):
 
 `ocx config set telemetry` and `ocx config unset telemetry` are refused for all callers, and `ocx config import` ignores any imported `telemetry` block for every caller and preserves persisted `telemetry` state unchanged. Use `ocx telemetry enable` (requires an interactive human TTY; prints the disclosure block and confirmation prompt, or exits non-zero with `agent_consent_required` / `tty_required`), `ocx telemetry disable`, `ocx telemetry status [--json]`, or the dashboard **Proxy details** toggle instead. See [Telemetry and Privacy](/guides/telemetry/) for the full payload schema and retention policy.
 
+## Child process recovery
+
+When the proxy restarts after a crash, it checks for SSH tunnels and CLI or ACP processes
+left by an earlier server in the same OpenCodex home. It stops a process only after verifying
+its identity. If recovery is uncertain, the proxy suspends new managed launches. Check
+`owned-processes.json` and the running processes before restarting.
+
+If your filesystem cannot lock the home, the proxy still launches managed children and
+tracks them in a separate `owned-processes-<digest>.json` file for each server. It skips
+automatic recovery of those processes. After a crash, check for leftover processes manually.
+
+To skip automatic cleanup, set `OPENCODEX_DISABLE_ORPHAN_CLEANUP=1` in the server environment
+before starting the proxy. Child tracking and normal shutdown stay active. Unset the variable
+and restart to resume cleanup.
+
+### After replacing a container or rolling back
+
+If you reuse a home in a new PID namespace, the new server cannot tell whether the old
+processes have exited. Restarting alone will not clear the launch block.
+
+1. Stop every server using that home and pause automatic restarts.
+2. On the original host or through its container manager, verify that every recorded owner
+   and child has exited. Confirm the remote SSH forwards have closed. Never stop a process
+   based only on a matching PID in the new container.
+3. Only after verifying every entry, move `owned-processes.json` to a private backup location
+   outside the home. Start one server and check the links. If you cannot verify an entry,
+   leave the file in place.
+
+Before rolling back to a version that uses per-link PID files, verify child exit and closed
+forwards **before starting the older version**. It cannot see tunnels in the new registry.
+
 ## Storage cleanup
 
 `storageCleanupPolicy` is disabled by default. When enabled, it runs on `startup`, `daily`, `weekly`,
@@ -892,7 +923,7 @@ flags stay off. Validated writes reject malformed input.
 ```
 
 `ocx api policy` shows the resolved values and changes them through the running proxy
-(`--unrepresentable <legacy|reject>`, `--forced-tool-choice <default|refuse|auto>`, `--rollout <switch>=<on|off>`, `--messages <on|off>` for
+(`--unrepresentable <legacy|reject>`, `--forced-tool-choice <default|refuse|auto>`, `--rollout <switch>=<on|off>`, `--messages <on|off>` and `--gemini <on|off>` for
 [`apiSurfaces`](#api-surfaces-apisurfaces)). It writes only when a setting flag is given. The
 dashboard's API page and `PATCH /api/protocols/settings` use the same validation.
 

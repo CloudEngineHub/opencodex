@@ -3,8 +3,11 @@ import { accountProbeCopy } from "./account-probe-copy";
 import { shellV2Copy } from "./shell-v2-copy";
 import { codexCliUpdateCopy } from "./codex-cli-update-copy";
 import { remoteLinkDiagnosticsCopy } from "./remote-link-diagnostics-copy";
+import { logsHistoryCopy } from "./logs-history-copy";
+import { remoteLinkParityCopy } from "./remote-link-parity-copy";
 import { clientDeliveryCopy } from "./client-delivery-copy";
 import { remoteLinkChildCopy } from "./remote-link-child-copy";
+import { remoteLinkChildQuotaCopy } from "./remote-link-child-quota-copy";
 import { gatewayClientsCopy } from "./gateway-clients-copy";
 import { apiKeyPoliciesCopy } from "./api-key-policies-copy";
 import { connectionsCopy } from "./connections-copy";
@@ -166,8 +169,11 @@ export const zhTW: Record<TKey, string> = {
   ...shellV2Copy("zh-TW"),
   ...codexCliUpdateCopy("zh-TW"),
   ...remoteLinkDiagnosticsCopy("zh-TW"),
+  ...logsHistoryCopy("zh-TW"),
+  ...remoteLinkParityCopy("zh-TW"),
   ...clientDeliveryCopy("zh-TW"),
   ...remoteLinkChildCopy("zh-TW"),
+  ...remoteLinkChildQuotaCopy("zh-TW"),
   ...gatewayClientsCopy("zh-TW"),
   ...apiKeyPoliciesCopy("zh-TW"),
   ...connectionsCopy("zh-TW"),
@@ -479,7 +485,7 @@ export const zhTW: Record<TKey, string> = {
   "startup.desktopSupervisedRecovery": "OpenCodex 桌面應用程式正在執行此代理，但無法確認其「登入時啟動」。請在 OpenCodex 選單中開啟「登入時啟動」。如果已勾選，請確認系統允許 OpenCodex 在登入時開啟（macOS：系統設定 → 一般 → 登入項目與延伸功能）。應用程式執行此代理期間，此處的背景服務保持停用；如需改用它，請結束 OpenCodex 並在終端機中執行指令。啟動器 shim 仍可安裝。",
   "startup.desktopReopenRecovery": "請重新開啟 OpenCodex 並檢查「登入時啟動」設定。",
   "startup.protection.service": "背景服務",
-  "startup.protection.shim": "Launcher shim",
+  "startup.protection.shim": "啟動器墊片（Shim）",
   "startup.protection.none": "未安裝",
   "startup.details": "保護詳細資料",
   "startup.service": "背景服務",
@@ -487,7 +493,7 @@ export const zhTW: Record<TKey, string> = {
   "startup.installed": "已安裝",
   "startup.notInstalled": "未安裝",
   "startup.unsupported": "不支援",
-  "startup.shim": "Codex launcher shim",
+  "startup.shim": "Codex 啟動器墊片（Shim）",
   "startup.shimHint": "支援的 Codex 指令碼啟動器執行時執行 ocx ensure。",
   "startup.healthy": "正常",
   "startup.cliOnly": "僅 CLI",
@@ -1707,12 +1713,10 @@ export const zhTW: Record<TKey, string> = {
   "modal.freeTierTitle": "免費層級",
   "modal.subscriptionCliTitle": "訂閱 CLI，而非 API 金鑰",
   "modal.subscriptionCliWarning": "此供應商不使用 API 金鑰。它會呼叫本機已登入的官方 {cli}（{cmd}），並向該 {plan} 訂閱帳戶計費。OpenCodex 不會為其儲存任何金鑰，在此輸入的金鑰也永遠不會被使用。如需以 API 金鑰計費，請改為新增 {apiProvider}。",
-  "modal.subscriptionCliWarningAgy": "此供應商使用已在代理伺服器主機上登入的官方 Antigravity CLI（{cmd}）。使用費用計入該 Google Antigravity 帳戶。Google 允許透過支援的介面使用未經修改的 CLI，包括將其作為工具或子代理呼叫。依預設，此 OpenCodex 預設將使用範圍限制為由使用者主導的互動式回合。OpenCodex 拒絕子代理回合、組合及子代理備援路由，並根據觀察到的連線判斷請求是否來自本機。若未宣告的回環中繼未傳送轉送標頭，遠端請求可能看起來像本機請求。對於公開監聽器，請在 dashboardTrustedProxy 中宣告反向代理，或避免轉送此連接埠。若以 OCX_AGY_ACP_DELEGATION=1 啟動代理伺服器，選用此供應商的請求將不再因回合類型或本機判斷而遭拒，代理伺服器接受的所有用戶端都能使用此帳戶的配額。此外，即使沒有用戶端工具，新建及恢復的工作階段也會停用 agy 內建的檔案、命令和子代理工具。組合及子代理備援路由無法直接選用此供應商，但既有的重新導向仍會生效。無須 API 金鑰，也不會儲存金鑰。如需以程式執行工作或供多人使用，請新增 {apiProvider}。",
+  "modal.subscriptionCliWarningAgy": "此供應商使用已在代理伺服器主機上登入的官方 Antigravity CLI（{cmd}）。使用費用計入該 Google Antigravity 帳戶。Google 允許透過支援的介面使用未經修改的 CLI，包括將其作為工具或子代理呼叫。依預設，代理伺服器接受的所有用戶端都能使用，包括子代理、組合、自動壓縮及已連線的 Hub，且每個請求都會消耗此帳戶的配額。如需限制為由使用者主導的本機回合，請在此供應商的設定中開啟限制，或以 OCX_AGY_ACP_DELEGATION=0 啟動代理伺服器。即使沒有用戶端工具，OpenCodex 在此也一律停用 agy 內建的檔案、命令和子代理工具。無須 API 金鑰，也不會儲存金鑰。如需以程式執行工作或供多人使用，請新增 {apiProvider}。",
   "modal.freeTierDefault": "無需 API 金鑰，開箱即用。",
   "modal.tab.accounts": "帳號",
-  "modal.tab.free": "免費",
   "modal.tab.local": "本地",
-  "modal.tab.paid": "付費",
   "modal.noteMore": "查看完整說明",
   "modal.searchResults": "在 {tiers} 中找到 {count} 個",
   "modal.accountsHint": "在此登入 ChatGPT/Codex、OAuth 與 API 金鑰帳號。OpenAI 為內建供應商 — 請登入，無需再次新增。",
@@ -2718,7 +2722,7 @@ export const zhTW: Record<TKey, string> = {
   "anthropicGrant.unresolvedPrior": "此帳號先前的重設嘗試尚未確認。請重試該次請求，不要開始新的請求。",
   "anthropicGrant.expired": "先前的使用嘗試未能及時確認。使用重設機會前，請重新讀取帳號。",
   "anthropicGrant.identityMismatch": "該重設機會屬於其他帳號。請關閉此對話框後重新開始。",
-  "resetSession.required": "目前的儀表板登入無法使用重設機會。需要本機儀表板工作階段，或使用 ocx gui pair --origin <儀表板位址> 配對的瀏覽器；僅有管理員權杖並不足夠，即使是已記住的裝置也不行。繫結至 0.0.0.0 等非迴路位址的獨立代理不支援這兩種方式。",
+  "resetSession.required": "目前的儀表板登入無法使用重設機會。需要本機儀表板工作階段，或使用 ocx gui pair --origin <儀表板位址> 配對的瀏覽器；僅有管理員權杖並不足夠，即使是已記住的裝置也不行。",
   "anthropicGrant.journalBusy": "重設日誌忙碌中或無法使用。未使用重設機會；請稍後再試。",
   "anthropicGrant.failed": "重設請求失敗。再次嘗試前請先檢查帳號。",
   "anthropicGrant.noOperationId": "此瀏覽器無法產生請求 ID，因此此處無法使用重設機會。",
@@ -2874,7 +2878,7 @@ export const zhTW: Record<TKey, string> = {
   "claude.systemEnvDesc": "開啟後，在任意終端執行 claude 會自動透過代理。",
   "claude.systemEnvUnsupported": "自動連線僅在 macOS 上可用。在此系統上，請使用 {cmd} 啟動 Claude。",
   "claude.systemEnvWarn": "⚠ 需要完全退出並重新開啟終端應用才能生效。不推薦使用。",
-  "claude.fastMode": "Fast Mode (OpenAI)",
+  "claude.fastMode": "快速模式（OpenAI）",
   "claude.fastModeDesc": "控制 OpenAI 模型的推理速度。ON = 優先順序（更快）。OFF = 預設速度。Auto = 透傳客戶端設定。",
   "claude.fastAuto": "Auto",
   "claude.fastOn": "ON",

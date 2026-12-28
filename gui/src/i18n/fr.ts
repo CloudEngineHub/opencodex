@@ -3,8 +3,11 @@ import { accountProbeCopy } from "./account-probe-copy";
 import { shellV2Copy } from "./shell-v2-copy";
 import { codexCliUpdateCopy } from "./codex-cli-update-copy";
 import { remoteLinkDiagnosticsCopy } from "./remote-link-diagnostics-copy";
+import { logsHistoryCopy } from "./logs-history-copy";
+import { remoteLinkParityCopy } from "./remote-link-parity-copy";
 import { clientDeliveryCopy } from "./client-delivery-copy";
 import { remoteLinkChildCopy } from "./remote-link-child-copy";
+import { remoteLinkChildQuotaCopy } from "./remote-link-child-quota-copy";
 import { gatewayClientsCopy } from "./gateway-clients-copy";
 import { apiKeyPoliciesCopy } from "./api-key-policies-copy";
 import { connectionsCopy } from "./connections-copy";
@@ -168,8 +171,11 @@ export const fr: Record<TKey, string> = {
   ...shellV2Copy("fr"),
   ...codexCliUpdateCopy("fr"),
   ...remoteLinkDiagnosticsCopy("fr"),
+  ...logsHistoryCopy("fr"),
+  ...remoteLinkParityCopy("fr"),
   ...clientDeliveryCopy("fr"),
   ...remoteLinkChildCopy("fr"),
+  ...remoteLinkChildQuotaCopy("fr"),
   ...gatewayClientsCopy("fr"),
   ...apiKeyPoliciesCopy("fr"),
   ...connectionsCopy("fr"),
@@ -2030,12 +2036,10 @@ export const fr: Record<TKey, string> = {
   "modal.freeTierTitle": "Offre gratuite",
   "modal.subscriptionCliTitle": "CLI d'abonnement, pas une clé API",
   "modal.subscriptionCliWarning": "Ce fournisseur n'utilise pas de clé API. Il pilote la {cli} officielle connectée sur cette machine ({cmd}) et facture ce compte d'abonnement {plan}. OpenCodex ne stocke aucune clé pour lui, et une clé saisie ici n'est jamais utilisée. Pour une facturation par clé API, ajoutez plutôt {apiProvider}.",
-  "modal.subscriptionCliWarningAgy": "Ce fournisseur utilise la CLI officielle Antigravity connectée sur l’hôte du proxy ({cmd}). L’utilisation est facturée à ce compte Google Antigravity. Google autorise l’utilisation de la CLI non modifiée via ses interfaces prises en charge, y compris comme outil ou sous-agent. Par défaut, ce préréglage OpenCodex limite l’utilisation aux tours interactifs dirigés par l’utilisateur. OpenCodex refuse les tours de sous-agent, les combos et le routage de repli des sous-agents. Il juge si une requête est locale d’après la connexion observée. Un relais local non déclaré peut faire passer des requêtes distantes pour des requêtes locales s’il ne transmet aucun en-tête de transfert. Pour le port d’écoute public, déclarez le proxy inverse dans dashboardTrustedProxy ou ne relayez pas ce port. Si le proxy démarre avec OCX_AGY_ACP_DELEGATION=1, les refus liés au type de tour et à la localité sont levés pour les requêtes qui choisissent ce fournisseur, et tout client admis par le proxy peut consommer le quota de ce compte. Il désactive aussi les outils intégrés d’agy pour les fichiers, les commandes et les sous-agents dans les sessions nouvelles et reprises, même sans outils client. Les combos et le repli des sous-agents ne peuvent pas le sélectionner directement, mais une redirection existante vers lui s’applique toujours. Aucune clé API n’est nécessaire ni stockée. Pour des tâches effectuées par programme ou des usages partagés, ajoutez plutôt {apiProvider}.",
+  "modal.subscriptionCliWarningAgy": "Ce fournisseur utilise la CLI officielle Antigravity connectée sur l’hôte du proxy ({cmd}). L’utilisation est facturée à ce compte Google Antigravity. Google autorise l’utilisation de la CLI non modifiée via ses interfaces prises en charge, y compris comme outil ou sous-agent. Par défaut, tout client admis par le proxy peut l’utiliser, y compris les sous-agents, les combos, la compaction automatique et les hubs connectés, et chaque requête consomme le quota de ce compte. Pour le limiter aux tours locaux dirigés par l’utilisateur, activez la restriction dans les paramètres de ce fournisseur ou démarrez le proxy avec OCX_AGY_ACP_DELEGATION=0. OpenCodex désactive toujours ici les outils intégrés d’agy pour les fichiers, les commandes et les sous-agents, même sans outils client. Aucune clé API n’est nécessaire ni stockée. Pour des tâches effectuées par programme ou des usages partagés, ajoutez plutôt {apiProvider}.",
   "modal.freeTierDefault": "Aucune clé API requise. Fonctionne immédiatement.",
   "modal.tab.accounts": "Comptes",
-  "modal.tab.free": "Gratuit",
   "modal.tab.local": "Local",
-  "modal.tab.paid": "Payant",
   "modal.noteMore": "Afficher la description complète",
   "modal.searchResults": "{count} résultats dans {tiers}",
   "modal.accountsHint": "Connectez-vous ici à ChatGPT/Codex, aux fournisseurs OAuth et aux comptes avec clé API. OpenAI est intégré : connectez-vous au lieu de l’ajouter de nouveau.",
@@ -3488,7 +3492,7 @@ export const fr: Record<TKey, string> = {
   "anthropicGrant.unresolvedPrior": "Une tentative de réinitialisation précédente sur ce compte n’est pas encore confirmée. Réessayez cette tentative au lieu d’en lancer une nouvelle.",
   "anthropicGrant.expired": "La tentative précédente n’a pas pu être confirmée à temps. Relisez le compte avant d’utiliser une réinitialisation.",
   "anthropicGrant.identityMismatch": "Cette réinitialisation appartient à un autre compte. Fermez cette boîte de dialogue et recommencez.",
-  "resetSession.required": "Cette connexion au tableau de bord ne permet pas d’utiliser les réinitialisations. Il faut une session locale du tableau de bord ou un navigateur associé avec ocx gui pair --origin <adresse du tableau de bord> ; le jeton d’administration ne suffit pas, même sur un appareil mémorisé. Un proxy autonome lié à une adresse autre que de bouclage, comme 0.0.0.0, ne prend en charge aucune des deux options.",
+  "resetSession.required": "Cette connexion au tableau de bord ne permet pas d’utiliser les réinitialisations. Il faut une session locale du tableau de bord ou un navigateur associé avec ocx gui pair --origin <adresse du tableau de bord> ; le jeton d’administration ne suffit pas, même sur un appareil mémorisé.",
   "anthropicGrant.journalBusy": "Le journal des réinitialisations est occupé ou indisponible. Rien n’a été utilisé ; réessayez dans un instant.",
   "anthropicGrant.failed": "La demande de réinitialisation a échoué. Vérifiez le compte avant de réessayer.",
   "anthropicGrant.noOperationId": "Ce navigateur ne peut pas générer d’ID de requête ; les réinitialisations sont donc désactivées ici.",

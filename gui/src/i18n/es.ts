@@ -3,8 +3,11 @@ import { accountProbeCopy } from "./account-probe-copy";
 import { shellV2Copy } from "./shell-v2-copy";
 import { codexCliUpdateCopy } from "./codex-cli-update-copy";
 import { remoteLinkDiagnosticsCopy } from "./remote-link-diagnostics-copy";
+import { logsHistoryCopy } from "./logs-history-copy";
+import { remoteLinkParityCopy } from "./remote-link-parity-copy";
 import { clientDeliveryCopy } from "./client-delivery-copy";
 import { remoteLinkChildCopy } from "./remote-link-child-copy";
+import { remoteLinkChildQuotaCopy } from "./remote-link-child-quota-copy";
 import { gatewayClientsCopy } from "./gateway-clients-copy";
 import { apiKeyPoliciesCopy } from "./api-key-policies-copy";
 import { connectionsCopy } from "./connections-copy";
@@ -166,8 +169,11 @@ export const es = {
   ...shellV2Copy("es"),
   ...codexCliUpdateCopy("es"),
   ...remoteLinkDiagnosticsCopy("es"),
+  ...logsHistoryCopy("es"),
+  ...remoteLinkParityCopy("es"),
   ...clientDeliveryCopy("es"),
   ...remoteLinkChildCopy("es"),
+  ...remoteLinkChildQuotaCopy("es"),
   ...gatewayClientsCopy("es"),
   ...apiKeyPoliciesCopy("es"),
   ...connectionsCopy("es"),
@@ -2041,12 +2047,10 @@ export const es = {
   "modal.freeTierTitle": "Nivel libre",
   "modal.subscriptionCliTitle": "Suscripción CLI, no una clave API",
   "modal.subscriptionCliWarning": "Este proveedor no usa una clave API. Controla el {cli} oficial con sesión iniciada en este equipo ({cmd}) y factura a esa cuenta de suscripción de {plan}. OpenCodex no guarda ninguna clave para él, y una clave introducida aquí nunca se usa. Para facturar con clave API, añade {apiProvider} en su lugar.",
-  "modal.subscriptionCliWarningAgy": "Este proveedor usa la CLI oficial de Antigravity con sesión iniciada en el host del proxy ({cmd}). El uso se factura a esa cuenta de Google Antigravity. Google permite usar la CLI sin modificar a través de sus interfaces compatibles, incluso como herramienta o subagente. De forma predeterminada, este preajuste de OpenCodex limita el uso a turnos interactivos dirigidos por el usuario. OpenCodex rechaza los turnos de subagentes, los combos y el enrutamiento de respaldo de subagentes, y comprueba la localidad a partir de la conexión que ve. Un relay de loopback no declarado puede hacer que las solicitudes remotas parezcan locales si no envía encabezados de reenvío. Para el listener público, declara el proxy inverso en dashboardTrustedProxy o mantén este puerto fuera del relay. Si el proxy se inicia con OCX_AGY_ACP_DELEGATION=1, desaparecen los rechazos por tipo de turno y por localidad para las solicitudes que eligen este proveedor, y cualquier cliente que el proxy admita puede consumir la cuota de esta cuenta. También desactiva las herramientas integradas de archivos, comandos y subagentes de agy en las sesiones nuevas y reanudadas, incluso sin herramientas del cliente. Los combos y el respaldo de subagentes no pueden seleccionarlo directamente, aunque una redirección existente hacia él sigue aplicándose. No se necesita ni se guarda ninguna clave API. Para cargas programáticas o compartidas, añade {apiProvider} en su lugar.",
+  "modal.subscriptionCliWarningAgy": "Este proveedor usa la CLI oficial de Antigravity con sesión iniciada en el host del proxy ({cmd}). El uso se factura a esa cuenta de Google Antigravity. Google permite usar la CLI sin modificar a través de sus interfaces compatibles, incluso como herramienta o subagente. De forma predeterminada, puede usarlo cualquier cliente que el proxy admita, incluidos los subagentes, los combos, la compactación automática y los hubs conectados, y cada solicitud consume la cuota de esta cuenta. Para limitarlo a turnos locales dirigidos por el usuario, activa la restricción en los ajustes de este proveedor o inicia el proxy con OCX_AGY_ACP_DELEGATION=0. OpenCodex siempre desactiva aquí las herramientas integradas de archivos, comandos y subagentes de agy, incluso sin herramientas del cliente. No se necesita ni se guarda ninguna clave API. Para cargas programáticas o compartidas, añade {apiProvider} en su lugar.",
   "modal.freeTierDefault": "No se requiere ninguna tecla API. Trabaja fuera de la caja.",
   "modal.tab.accounts": "Cuentas",
-  "modal.tab.free": "Libre",
   "modal.tab.local": "Local",
-  "modal.tab.paid": "Pagado",
   "modal.noteMore": "Mostrar descripción completa",
   "modal.searchResults": "Resultados de {count} en {tiers}",
   "modal.accountsHint": "Inicie sesión en las cuentas de ChatGPT/Codex, los proveedores de OAuth y las cuentas clave de API aquí. OpenAI está construido en el registro — en lugar de agregarlo nuevamente.",
@@ -3549,7 +3553,7 @@ export const es = {
   "anthropicGrant.unresolvedPrior": "Aún no se confirma un intento anterior de restablecimiento en esta cuenta. Reintenta esa operación antes de iniciar otra.",
   "anthropicGrant.expired": "El primer intento no pudo ser confirmado a tiempo. Vuelva a leer la cuenta antes de usar un restablecimiento.",
   "anthropicGrant.identityMismatch": "Ese restablecimiento pertenece a otra cuenta. Cierre este cuadro de diálogo y vuelva a empezar.",
-  "resetSession.required": "Este inicio de sesión del panel no puede usar restablecimientos. Se necesita una sesión local del panel o un navegador emparejado con ocx gui pair --origin <dirección del panel>; el token de administrador no basta, ni siquiera en un dispositivo recordado. Un proxy independiente vinculado a una dirección que no es de loopback, como 0.0.0.0, no admite ninguna de las dos opciones.",
+  "resetSession.required": "Este inicio de sesión del panel no puede usar restablecimientos. Se necesita una sesión local del panel o un navegador emparejado con ocx gui pair --origin <dirección del panel>; el token de administrador no basta, ni siquiera en un dispositivo recordado.",
   "anthropicGrant.journalBusy": "El diario de reinicio está ocupado o no disponible. No se usó nada; inténtalo de nuevo en un momento.",
   "anthropicGrant.failed": "La solicitud de restablecimiento falló. Revisa la cuenta antes de volver a intentarlo.",
   "anthropicGrant.noOperationId": "Este navegador no puede generar un ID de solicitud, por lo que los restablecimientos se desactivan aquí.",

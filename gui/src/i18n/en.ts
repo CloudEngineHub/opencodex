@@ -3,8 +3,11 @@ import { accountProbeCopy } from "./account-probe-copy";
 import { shellV2Copy } from "./shell-v2-copy";
 import { codexCliUpdateCopy } from "./codex-cli-update-copy";
 import { remoteLinkDiagnosticsCopy } from "./remote-link-diagnostics-copy";
+import { logsHistoryCopy } from "./logs-history-copy";
+import { remoteLinkParityCopy } from "./remote-link-parity-copy";
 import { clientDeliveryCopy } from "./client-delivery-copy";
 import { remoteLinkChildCopy } from "./remote-link-child-copy";
+import { remoteLinkChildQuotaCopy } from "./remote-link-child-quota-copy";
 import { gatewayClientsCopy } from "./gateway-clients-copy";
 import { apiKeyPoliciesCopy } from "./api-key-policies-copy";
 import { connectionsCopy } from "./connections-copy";
@@ -170,8 +173,11 @@ export const en = {
   ...shellV2Copy("en"),
   ...codexCliUpdateCopy("en"),
   ...remoteLinkDiagnosticsCopy("en"),
+  ...logsHistoryCopy("en"),
+  ...remoteLinkParityCopy("en"),
   ...clientDeliveryCopy("en"),
   ...remoteLinkChildCopy("en"),
+  ...remoteLinkChildQuotaCopy("en"),
   ...gatewayClientsCopy("en"),
   ...apiKeyPoliciesCopy("en"),
   ...connectionsCopy("en"),
@@ -2057,12 +2063,10 @@ export const en = {
   "modal.freeTierTitle": "Free tier",
   "modal.subscriptionCliTitle": "Subscription CLI, not an API key",
   "modal.subscriptionCliWarning": "This provider does not use an API key. It drives the official {cli} signed in on this machine ({cmd}) and bills that {plan} subscription account. OpenCodex stores no key for it, and a key entered here is never used. For API-key billing, add {apiProvider} instead.",
-  "modal.subscriptionCliWarningAgy": "This provider uses the official Antigravity CLI signed in on the proxy host ({cmd}). Usage bills that Google Antigravity account. Google allows supported use of the unmodified CLI, including calls to it as a tool or subagent. By default, this OpenCodex preset limits use to interactive, user-directed turns. OpenCodex refuses subagent turns, combos and subagent fallback routing, and checks locality from the connection it sees. An undeclared loopback relay can make remote requests appear local if it passes no forwarding headers. For the public listener, declare the reverse proxy in dashboardTrustedProxy or keep this port out of the relay. Starting the proxy with OCX_AGY_ACP_DELEGATION=1 lifts the turn-type and locality refusals for requests that select this provider, and every client the proxy admits can then spend this account's quota. It also disables agy's built-in file, command and subagent tools on new and resumed sessions, even without client tools. Combos and subagent fallback can't select it directly, though an existing redirect to it still applies. No API key is needed or stored. For programmatic or shared workloads, add {apiProvider} instead.",
+  "modal.subscriptionCliWarningAgy": "This provider uses the official Antigravity CLI signed in on the proxy host ({cmd}). Usage bills that Google Antigravity account. Google allows supported use of the unmodified CLI, including calls to it as a tool or subagent. By default, every client the proxy admits can use it, including subagents, combos, automatic compaction and connected hubs, and each request spends this account's quota. To limit it to local, user-directed turns, turn on the restriction in this provider's settings or start the proxy with OCX_AGY_ACP_DELEGATION=0. OpenCodex always disables agy's built-in file, command and subagent tools here, even without client tools. No API key is needed or stored. For programmatic or shared workloads, add {apiProvider} instead.",
   "modal.freeTierDefault": "No API key required. Works out of the box.",
   "modal.tab.accounts": "Accounts",
-  "modal.tab.free": "Free",
   "modal.tab.local": "Local",
-  "modal.tab.paid": "Paid",
   "modal.noteMore": "Show full description",
   "modal.searchResults": "{count} results across {tiers}",
   "modal.accountsHint": "Sign in to ChatGPT/Codex, OAuth providers, and API-key accounts here. OpenAI is built in — log in rather than adding it again.",
@@ -3571,7 +3575,7 @@ export const en = {
   "anthropicGrant.unresolvedPrior": "An earlier reset attempt on this account is not confirmed yet. Retry that attempt instead of starting a new one.",
   "anthropicGrant.expired": "The earlier attempt could not be confirmed in time. Re-read the account before using a reset.",
   "anthropicGrant.identityMismatch": "That reset belongs to another account. Close this dialog and start again.",
-  "resetSession.required": "This dashboard sign-in cannot use resets. They need a local dashboard session or a browser paired with ocx gui pair --origin <dashboard address>; the admin token is not enough, even on a remembered device. A standalone proxy bound to a non-loopback address such as 0.0.0.0 supports neither.",
+  "resetSession.required": "This dashboard sign-in cannot use resets. They need a local dashboard session or a browser paired with ocx gui pair --origin <dashboard address>; the admin token is not enough, even on a remembered device.",
   "anthropicGrant.journalBusy": "The reset journal is busy or unavailable. Nothing was used; try again in a moment.",
   "anthropicGrant.failed": "The reset request failed. Check the account before trying again.",
   "anthropicGrant.noOperationId": "This browser cannot generate a request ID, so resets are disabled here.",
